@@ -11,7 +11,7 @@ The features are written in plain language (Gherkin) and run on Playwright:
 | `offline-sync` | Changes made offline wait on the device ("Not synced yet", sign-out blocked) and reach the server when back online. |
 | `reminders` | Each reminder wording, marking a plant watered (also offline), with "today" fixed by Playwright's clock so dates never flake. |
 | `watering-reminders` | Five scenarios drafted by Claude with `wion draft --diff main` and approved with `wion review` (two people watering, editing keeps the day, a new plant, sign-out blocked). Two needed a missing step added by hand; the file says which. |
-| `conflict` | Ava and Ben in two browsers: different fields are combined, equal values are no conflict, and only clashing fields are asked about, also after working offline or while typing. |
+| `conflict` | Ava and Ben in two browsers: different fields are combined, equal values are no conflict, and only clashing fields are asked about, also after working offline or while typing. One scenario slows saving down on purpose, so a save step that moves on too early fails on every run. |
 | `adding-a-plant-by-clicking` | The first scenario recorded with `wion teach` (tagged `@recorded`), approved with `wion review`, unchanged since. |
 | `teach` | The recorder in a real browser, with Playwright playing Ava: clicks, typing and checks become steps, the test name becomes `{new name}`, a password is never recorded; and the `wion teach` command itself. |
 | `draft` | `wion draft` and `wion review` on saved answers: a good answer becomes a proposal, a made-up step is refused, only approved scenarios are written, and the prompt has personal data removed. |

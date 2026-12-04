@@ -249,3 +249,4 @@ Built in five small steps, each one approved first. The scope was narrowed to th
   - **Fix:** Sprout now keeps idle connections open for 65 seconds.
 - **E2E failures in CI:** the job's log now shows each bug-report draft and what the page showed.
 - **A landing page** at https://hoopsmax.github.io/wion-pilot/ (`site/index.html`): what Wion-Pilot is, the demo GIF and links. The live test report moved to `/report/`, and CI puts the site together from both.
+- **A regression test for the save-order bug:** a test-only switch slows saving down on one device (`apps/sprout/src/web/offline/slow-save.ts`, off by default), and a conflict scenario uses it. With the old save step put back, it failed 5 out of 5; with the current one, it passes 5 out of 5. Suggested by a reader of the project.
