@@ -11,6 +11,11 @@ Given("{word}'s next request to the server will fail", async ({ people }, name: 
   await person.failNextServerRequest();
 });
 
+Given("saving is slow on {word}'s device", async ({ people }, name: string) => {
+  const person = await people.as(name);
+  await person.slowDownSaving();
+});
+
 When('{word} goes back online', async ({ people }, name: string) => {
   const person = await people.as(name);
   await person.goOnline();
