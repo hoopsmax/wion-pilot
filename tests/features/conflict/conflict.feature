@@ -44,6 +44,19 @@ Feature: Two people edit the same plant
     When Ava takes all the latest values
     Then the server has the test plant named with the label "Ben"
 
+  # A regression test: with Ben's saving slowed down, a save step that goes on while the button
+  # still says "Saving…" lets Ava's change reach the server first, and this fails every time.
+  Scenario: Ava edited offline while Ben edited online, with Ben's saving slowed down
+    Given Ava and Ben both start editing the test plant
+    And saving is slow on Ben's device
+    When Ava goes offline
+    And Ava renames the test plant with the label "Ava" and saves
+    And Ben renames the test plant with the label "Ben" and saves
+    And Ava goes back online
+    Then Ava is asked by Ben to decide only about "Name"
+    When Ava takes all the latest values
+    Then the server has the test plant named with the label "Ben"
+
   Scenario: A conflict found while Ava is typing keeps her typing
     Given Ava and Ben both start editing the test plant
     And Ava goes offline

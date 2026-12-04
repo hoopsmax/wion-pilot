@@ -16,6 +16,7 @@ import type { Conflict } from './conflicts.ts';
 import { changeFor, shownPlants, type ShownPlant, type StartedFrom } from './outbox.ts';
 import { syncOnce } from './sync.ts';
 import { retryDelay, RETRY_EVERY_MS } from './retry.ts';
+import { waitIfSavingIsSlow } from './slow-save.ts';
 import { apiTransport } from './transport.ts';
 
 export type SyncStatus = 'offline' | 'syncing' | 'synced';
@@ -168,6 +169,8 @@ export function SproutDataProvider({ session, onUnauthorized, children }: Provid
   const save = useCallback(
     async (plantId: string | undefined, fields: PlantFields, startedFrom?: StartedFrom) => {
       if (!store) throw new Error('Sprout data is not loaded yet.');
+      // Off unless a test slowed saving down on this device (see slow-save.ts).
+      await waitIfSavingIsSlow(localStorage);
       const current = await store.load();
       const newId = () => crypto.randomUUID();
       await store.enqueue(

@@ -1,4 +1,5 @@
 import { expect, type BrowserContext, type Page } from '@playwright/test';
+import { SLOW_SAVE_KEY } from '../../apps/sprout/src/web/offline/slow-save.ts';
 import { CREDENTIALS, type PersonName } from '../fixtures/people.ts';
 import { AnyScreen } from './any-screen.ts';
 import { ConflictPage } from './conflict-page.ts';
@@ -96,6 +97,19 @@ export class Person {
   async goOnline(): Promise<void> {
     await this.context.setOffline(false);
     this.#offline = false;
+  }
+
+  /**
+   * Makes every save in this browser wait before its change is queued (Sprout's test-only
+   * switch), so a step that goes on while the button still says "Saving…" fails every time.
+   */
+  async slowDownSaving(ms = 400): Promise<void> {
+    await this.page.evaluate(
+      ([key, value]) => {
+        localStorage.setItem(key, value);
+      },
+      [SLOW_SAVE_KEY, String(ms)] as const,
+    );
   }
 
   /**
