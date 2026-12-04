@@ -150,6 +150,10 @@ The milestones from [PLAN.md](PLAN.md):
 - **M6:** `wion teach` ([#7](https://github.com/hoopsmax/wion-pilot/pull/7), [#8](https://github.com/hoopsmax/wion-pilot/pull/8))
 - **M7:** portfolio polish: this front page and the demo GIF ([#9](https://github.com/hoopsmax/wion-pilot/pull/9), [#10](https://github.com/hoopsmax/wion-pilot/pull/10))
 
+## Related
+
+- [wion-rest](https://github.com/hoopsmax/wion-rest): API tests for Sprout in Java with REST Assured and JUnit 5. Wion-Pilot tests Sprout through the browser; wion-rest tests the same app through its REST API, and its CI starts Sprout from this repository.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
