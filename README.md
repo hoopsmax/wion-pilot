@@ -21,6 +21,7 @@ Everything is shown on **Sprout**, a small made-up plant-care app with the flows
 - **Draft and review** (`wion draft`, `wion review`): an AI drafts scenarios from a topic or a code change, using only steps that already exist; a made-up step is refused. A person approves each scenario. [More](docs/ai-drafts.md)
 - **Bug-report drafts:** every failing test writes a draft with the steps, expected and actual, a screenshot, video and trace, and the browser's console errors and failed requests. [More](docs/bug-reports.md), or see [an example](docs/example-bug-report.md)
 - **The BDD suite:** offline sync, two people editing the same plant in two browsers, and reminders with a fixed clock. Each test makes and removes its own data, so the suite runs in parallel, in CI on every push. [More](docs/test-suite.md), and [about Sprout](docs/sprout.md)
+- **Load tests:** k6 scripts log in and order a pizza on Grafana's QuickPizza practice app, running locally in Docker, ramping up to 20 virtual users. Thresholds on p95 response time, error rate and checks fail the run when a goal is missed. Needs [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) and Docker. [More](docs/load-testing.md), with the measured results
 
 ## Quickstart
 
