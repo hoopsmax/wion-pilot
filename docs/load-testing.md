@@ -55,6 +55,8 @@ this setup, not a production server.
 | 2026-12-06 | ramp-with-thresholds | 0 → 20 | 3051 | 27.5 | 64.28 ms | 65.71 ms | 100.85 ms | 176.27 ms | 0% | 6100/6100 | all thresholds passed |
 | 2026-12-06 | ramp-with-thresholds, `-e P95_MS=50 -u 10 -d 20s` | 10 | 361 | 17.5 | 66.96 ms | 66.68 ms | 105.35 ms | 124.41 ms | 0% | 720/720 | p95 thresholds failed, exit code 99 |
 | 2026-12-06 | smoke (local, before CI) | 5 | 271 | 8.8 | 67.09 ms | 66.88 ms | 105.82 ms | 145.06 ms | 0% | 540/540 | all thresholds passed, exit code 0 |
+| 2026-12-06 | smoke (GitHub Actions, `ubuntu-latest`) | 5 | 281 | 9.0 | 50.68 ms | 46.75 ms | 94.39 ms | 102.59 ms | 0% | 560/560 | all thresholds passed, job green |
+| 2026-12-06 | smoke (GitHub Actions, throwaway branch with `-e P95_MS=50`) | 5 | n/a | n/a | n/a | n/a | 97.11 ms | n/a | 0% | 100% | p95 thresholds failed, job red, all other jobs green |
 
 The pizza endpoint alone, in the 20-VU ramp: avg 61.74 ms, p(95) 105.77 ms.
 
@@ -68,5 +70,7 @@ The pizza endpoint alone, in the 20-VU ramp: avg 61.74 ms, p(95) 105.77 ms.
   median (1.98 ms), pulled up by one slow first request.
 - **A run can fail on speed alone.** The forced-fail run had 0% errors and 100% passing checks, yet
   failed with exit code 99 because p(95) missed the 50 ms goal.
+- **CI was faster than the laptop.** The same smoke test had p(95) 94 ms on GitHub's Linux runner
+  against 106 ms on the Mac, where Docker Desktop runs containers inside a virtual machine.
 - **RPS is not VUs.** At the 20-VU plateau the app received about 36 requests per second
   (20 VUs ÷ 1.12 s per iteration × 2 requests); the 27.5 average includes the ramp up and down.
