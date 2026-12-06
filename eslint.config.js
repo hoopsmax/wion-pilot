@@ -64,5 +64,10 @@ export default defineConfig(
     files: ['**/*.js'],
     extends: [tseslint.configs.disableTypeChecked],
   },
+  {
+    // k6 scripts run in k6's own JavaScript engine, which provides `__ENV` (values from `k6 run -e`).
+    files: ['load/**/*.js'],
+    languageOptions: { globals: { __ENV: 'readonly' } },
+  },
   prettier,
 );
