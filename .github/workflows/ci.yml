@@ -58,17 +58,18 @@ jobs:
     # No point in starting browsers when lint, types or unit tests already fail.
     needs: check
     runs-on: ubuntu-latest
+    # Every step runs inside Playwright's official image: Node and the browsers with their system
+    # libraries come ready-made, the same as `docker run` on a laptop. The tag must match the
+    # @playwright/test version in package.json, or Playwright finds no browser it can use.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      # Chromium needs more shared memory than a container gets by default.
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
       - run: npm ci
-      # The browser that matches our Playwright version, with its system libraries.
-      - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Keep the HTML report
         # Also (and especially) when tests fail: it holds the screenshots, videos and traces.
