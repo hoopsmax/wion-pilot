@@ -1,4 +1,4 @@
-// Day 4: 5 virtual users repeat the login + pizza journey for 30 seconds.
+// 5 virtual users repeat the login + pizza journey for 30 seconds.
 import { sleep } from 'k6';
 import { createTestUser, loginAndOrderPizza } from './flow.js';
 

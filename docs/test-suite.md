@@ -34,12 +34,9 @@ How the tests are written (the rules are in [CLAUDE.md](../CLAUDE.md)):
 In CI the E2E job runs inside Playwright's official image, `mcr.microsoft.com/playwright:v1.65.1-noble`, which comes with Node and the browsers. The same works on a laptop with Docker:
 
 ```bash
-docker run --rm -it --ipc=host \
-  -v "$PWD":/work -v wion-node-modules:/work/node_modules -w /work \
-  mcr.microsoft.com/playwright:v1.65.1-noble \
-  bash -c "npm ci && npm test"
+docker compose run --rm e2e
 ```
 
-The repo is mounted at `/work`, so the report lands in your own `playwright-report/`. The named volume `wion-node-modules` keeps the container's Linux packages apart from your own `node_modules`. When `@playwright/test` is upgraded, the image tag in `.github/workflows/ci.yml` (and here) must change with it.
+The repo is mounted at `/work`, so the report lands in your own `playwright-report/`. The volume `e2e-node-modules` keeps the container's Linux packages apart from your own `node_modules`. When `@playwright/test` is upgraded, the image tag in `.github/workflows/ci.yml` and `compose.yaml` must change with it.
 
 `PW_CHROMIUM_PATH` is only for sandboxes whose pre-installed browser belongs to another Playwright version; leave it unset on your machine.

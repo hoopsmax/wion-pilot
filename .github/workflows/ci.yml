@@ -30,28 +30,16 @@ jobs:
     # A load test of a build that fails lint or unit tests tells us nothing.
     needs: check
     runs-on: ubuntu-latest
-    services:
-      # Grafana's practice app, started next to this job. It is the only thing this job loads.
-      quickpizza:
-        image: ghcr.io/grafana/quickpizza-local:latest
-        ports:
-          - 3333:3333
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # The same k6 as on the laptop, so local and CI numbers are comparable.
-      - uses: grafana/setup-k6-action@v1
-        with:
-          k6-version: '2.4.0'
-      # The service starts in the background; load it only once it answers.
-      - run: curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://localhost:3333/
-      - uses: grafana/run-k6-action@v1
-        with:
-          path: load/quickpizza/smoke.js
-          # Results stay in this job's log: no pull-request comment and no usage analytics.
-          cloud-comment-on-pr: false
-          disable-analytics: true
+      # The same command as on a laptop: compose.yaml starts QuickPizza, waits for it and runs k6.
+      # k6's exit code comes through, so a missed threshold fails this job.
+      - run: docker compose run --rm k6
+      - name: Show QuickPizza's last log lines
+        if: ${{ failure() }}
+        run: docker compose logs --tail 50 quickpizza
 
   e2e:
     name: E2E tests

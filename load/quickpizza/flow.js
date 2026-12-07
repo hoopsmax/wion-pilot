@@ -1,9 +1,10 @@
 // The QuickPizza user journey shared by the k6 scripts in this folder.
-// Only for the local practice app (Day 2), never a shared or production site.
+// Only for the local practice app, never a shared or production site.
 import http from 'k6/http';
 import { check } from 'k6';
 
-const BASE_URL = 'http://localhost:3333';
+// compose.yaml sets this, because there QuickPizza is reached by its service name.
+const BASE_URL = __ENV.BASE_URL || 'http://localhost:3333';
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 // Each run makes its own user, so it never depends on data that may or may not be in the app.

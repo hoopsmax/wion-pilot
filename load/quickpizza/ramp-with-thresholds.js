@@ -1,4 +1,4 @@
-// Day 5: ramp from 0 to 20 virtual users, and fail the run when the performance goals are missed.
+// Ramp from 0 to 20 virtual users, and fail the run when the performance goals are missed.
 import { sleep } from 'k6';
 import { createTestUser, loginAndOrderPizza } from './flow.js';
 import { thresholds } from './thresholds.js';

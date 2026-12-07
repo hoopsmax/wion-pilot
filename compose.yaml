@@ -1,0 +1,53 @@
+# The practice app, the load test and the E2E suite as containers, so the same command works on a
+# laptop and in CI:
+#   docker compose run --rm k6    starts QuickPizza, then load-tests it with smoke.js
+#   docker compose run --rm k6 run /load/quickpizza/ramp-with-thresholds.js
+#   docker compose run --rm e2e   the Playwright BDD suite in Playwright's image
+#   docker compose down           stops and removes what was started
+services:
+  # Grafana's practice app, the only target the load tests ever have. No ports are published:
+  # k6 reaches it over the project's own network, by its service name.
+  quickpizza:
+    image: ghcr.io/grafana/quickpizza-local:latest
+
+  k6:
+    image: grafana/k6:2.4.0
+    depends_on:
+      - quickpizza
+    environment:
+      BASE_URL: http://quickpizza:3333
+      # k6 sends anonymous usage statistics to Grafana unless told not to.
+      K6_NO_USAGE_REPORT: 'true'
+    volumes:
+      - ./load:/load:ro
+    # QuickPizza's image has no shell, so Compose cannot health-check it. Wait here until it
+    # answers (30 seconds at most), then hand over to k6 with this service's command.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        for attempt in $$(seq 1 30); do
+          wget -q -O /dev/null "$$BASE_URL/" && exec k6 "$$@"
+          sleep 1
+        done
+        echo "QuickPizza did not answer at $$BASE_URL within 30 seconds." >&2
+        exit 1
+      - k6
+    command: [run, /load/quickpizza/smoke.js]
+    # Started only on demand, by `docker compose run`.
+    profiles: [tools]
+
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    # Chromium needs more shared memory than a container gets by default.
+    ipc: host
+    working_dir: /work
+    volumes:
+      - .:/work
+      # The container's Linux packages, kept apart from the laptop's own node_modules.
+      - e2e-node-modules:/work/node_modules
+    command: [bash, -c, npm ci && npm test]
+    profiles: [tools]
+
+volumes:
+  e2e-node-modules:
